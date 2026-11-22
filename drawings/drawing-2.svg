@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#fdf9f1"/>
+  <g fill="none" stroke="#8a847d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".75">
+    <path d="M40 46 L1156 40 L1162 854 L46 860 Z"/>
+    <path d="M52 38 L1150 52" opacity=".35"/>
+  </g>
+  <g transform="translate(600 360)" fill="none" stroke="#5c5752" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="-40" r="28"/>
+    <path d="M0 -68 q32 -75 0 -110 q-32 35 0 110 M28 -40 q75 -32 110 0 q-35 32 -110 0 M-28 -40 q-75 -32 -110 0 q35 32 110 0 M0 -12 q32 75 0 110 q-32 -35 0 -110"/>
+    <path d="M0 98 q-10 60 4 120 M2 150 q45 -40 85 -28 q-32 40 -83 40" opacity=".8"/>
+    <circle cx="0" cy="-40" r="10" stroke="#d4848f"/>
+  </g>
+  <text x="600" y="730" text-anchor="middle" font-family="Segoe Print, Bradley Hand, Comic Sans MS, cursive" font-size="46" fill="#6b655f">drawing no. 2</text>
+  <text x="600" y="790" text-anchor="middle" font-family="Segoe Print, Bradley Hand, Comic Sans MS, cursive" font-size="26" fill="#a39c94">placeholder · landscape 4:3</text>
+</svg>
