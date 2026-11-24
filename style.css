@@ -164,9 +164,9 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
   object-fit: contain;
   transform: rotate(var(--tilt, 0deg));
   visibility: hidden;
+  filter: drop-shadow(0 0 1.5px #fffdf8) drop-shadow(0 0 1.5px #fffdf8) drop-shadow(0 0 1.5px #fffdf8) drop-shadow(0 2px 3px rgba(60,45,30,.28));
 }
-.cover__sticker.is-ready, .cover__sticker.is-fallback { visibility: visible; }
-.cover__sticker.is-fallback { filter: drop-shadow(0 0 1.5px #fffdf8) drop-shadow(0 0 1.5px #fffdf8) drop-shadow(0 0 1.5px #fffdf8) drop-shadow(0 2px 3px rgba(60,45,30,.28)); }
+.cover__sticker.is-ready { visibility: visible; }
 .sticker--cap { left: 8%; top: 3%; width: 18%; max-height: 34%; --tilt: -7deg; }
 .sticker--hair { right: 8%; top: 30%; width: 21%; max-height: 26%; --tilt: 6deg; }
 .sticker--selfie { left: 5%; top: 40%; width: 19%; max-height: 26%; --tilt: -5deg; }

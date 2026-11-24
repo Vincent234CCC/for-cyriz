@@ -67,69 +67,6 @@
   if (C.herNickname) document.title = "For " + C.herNickname;
 
 
-  /* Bake each sticker's white outline + shadow into the image ONCE (canvas), and
-     shrink oversized files. This replaces the live CSS filter, which was the main
-     cause of lag on phones. Falls back to the CSS filter if canvas is blocked. */
-  function prepareSticker(src, target) {
-    var MAX = 640;
-    function fallback() {
-      target.src = src;
-      target.classList.add("is-fallback", "is-ready");
-    }
-    var source = new Image();
-    source.onload = function () {
-      try {
-        var scale = Math.min(1, MAX / Math.max(source.naturalWidth, source.naturalHeight));
-        var w = Math.round(source.naturalWidth * scale);
-        var h = Math.round(source.naturalHeight * scale);
-        var r = Math.max(4, Math.round(Math.max(w, h) * 0.014));
-        var pad = r + 10;
-        var cw = w + pad * 2, ch = h + pad * 2;
-
-        var sil = document.createElement("canvas");
-        sil.width = w; sil.height = h;
-        var sctx = sil.getContext("2d");
-        sctx.drawImage(source, 0, 0, w, h);
-        sctx.globalCompositeOperation = "source-in";
-        sctx.fillStyle = "#fffdf8";
-        sctx.fillRect(0, 0, w, h);
-
-        var c = document.createElement("canvas");
-        c.width = cw; c.height = ch;
-        var ctx = c.getContext("2d");
-
-        // soft drop shadow under the outline
-        ctx.save();
-        ctx.shadowColor = "rgba(60,45,30,.30)";
-        ctx.shadowBlur = 8;
-        ctx.shadowOffsetY = 3;
-        ctx.drawImage(sil, pad, pad);
-        ctx.restore();
-
-        // thick outline: stamp the white silhouette around a circle
-        var steps = 24;
-        for (var ring = 1; ring <= 2; ring++) {
-          var rr = r * ring / 2;
-          for (var i = 0; i < steps; i++) {
-            var a = (i / steps) * Math.PI * 2;
-            ctx.drawImage(sil, pad + Math.cos(a) * rr, pad + Math.sin(a) * rr);
-          }
-        }
-        ctx.drawImage(source, pad, pad, w, h);
-
-        c.toBlob(function (blob) {
-          if (!blob) return fallback();
-          target.onload = function () { target.classList.add("is-ready"); };
-          target.src = URL.createObjectURL(blob);
-        }, "image/png");
-      } catch (e) {
-        fallback();
-      }
-    };
-    source.onerror = fallback;
-    source.src = src;
-  }
-
   /* ---------- Cover ---------- */
   function buildCover() {
     var page = el("section", "page page--cover");
@@ -154,8 +91,11 @@
       img.alt = sticker[1];
       img.draggable = false;
       img.decoding = "async";
+      img.loading = "eager";
+      img.fetchPriority = "high";
+      img.addEventListener("load", function () { img.classList.add("is-ready"); });
       stickers.appendChild(img);
-      prepareSticker("images/stickers/" + sticker[0], img);
+      img.src = "images/stickers/optimized/" + sticker[0];
     });
 
     var open = el("button", "btn-rose", C.coverButton || "Open my sketchbook");
