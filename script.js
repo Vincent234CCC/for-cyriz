@@ -43,11 +43,10 @@
     [
       ["cyriz-pink-cap.png", "Cyriz in a pink cap", "sticker--cap"],
       ["cyriz-hand-in-hair.png", "Cyriz with her hand in her hair", "sticker--hair"],
-      ["cyriz-close-selfie.png", "Cyriz in a close selfie", "sticker--selfie"],
+      ["cyriz-white-top-jeans.png", "Cyriz in the photo from image 3", "sticker--selfie"],
       ["cyriz-yellow-top.png", "Cyriz in a yellow top", "sticker--yellow"],
-      ["cyriz-red-top.png", "Cyriz in a red top", "sticker--red"],
-      ["cyriz-white-top-jeans.png", "Cyriz in a white top and jeans", "sticker--jeans"],
-      ["cyriz-school-uniform.png", "Cyriz in her school uniform", "sticker--uniform"]
+      ["cyriz-school-uniform.png", "Cyriz in her school uniform", "sticker--uniform"],
+      ["cyriz-8-beach-cap.png", "Cyriz in a beige cap at the beach", "sticker--eight"]
     ].forEach(function (sticker) {
       var img = new Image();
       img.className = "cover__sticker " + sticker[2];

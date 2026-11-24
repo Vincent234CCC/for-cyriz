@@ -172,25 +172,43 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
     drop-shadow(0 -1px 0 #fffdf8)
     drop-shadow(0 3px 4px rgba(60,45,30,.28));
 }
-.sticker--cap { left: 5%; top: 3%; width: 19%; max-height: 29%; --tilt: -7deg; }
-.sticker--hair { right: 11%; top: 27%; width: 18%; max-height: 24%; --tilt: 6deg; }
-.sticker--selfie { left: 6%; top: 36%; width: 16%; max-height: 23%; --tilt: -5deg; }
-.sticker--yellow { right: 10%; top: 50%; width: 17%; max-height: 23%; --tilt: 5deg; }
-.sticker--red { left: 10%; bottom: 5%; width: 16%; max-height: 24%; --tilt: -6deg; }
-.sticker--jeans { right: 9%; bottom: 3%; width: 16%; max-height: 27%; --tilt: 7deg; }
-.sticker--uniform { right: 11%; top: 4%; width: 15%; max-height: 21%; --tilt: -5deg; }
+.sticker--cap { left: 8%; top: 3%; width: 18%; max-height: 34%; --tilt: -7deg; }
+.sticker--hair { right: 8%; top: 30%; width: 21%; max-height: 26%; --tilt: 6deg; }
+.sticker--selfie { left: 5%; top: 40%; width: 19%; max-height: 26%; --tilt: -5deg; }
+.sticker--yellow { right: 9%; left: auto; top: auto; bottom: 4%; width: 20%; max-height: 28%; --tilt: 5deg; }
+.sticker--uniform { left: auto; right: 9%; top: 3%; bottom: auto; width: 20%; max-height: 25%; --tilt: -5deg; }
+.sticker--eight { left: 10%; right: auto; top: auto; bottom: 4%; width: 20%; max-height: 28%; --tilt: 5deg; }
 .page--cover .cover__label,
 .page--cover .btn-rose { position: relative; z-index: 4; }
 .page--cover .btn-rose { min-height: 44px; }
 
 @media (max-width: 480px) {
-  .sticker--cap { left: 5%; top: 4%; width: 20%; max-height: 25%; }
-  .sticker--hair { right: 10%; top: 28%; width: 19%; max-height: 21%; }
-  .sticker--selfie { left: 6%; top: 38%; width: 16%; max-height: 21%; }
-  .sticker--yellow { right: 9%; top: 51%; width: 17%; max-height: 21%; }
-  .sticker--red { left: 8%; bottom: 5%; width: 16%; max-height: 21%; }
-  .sticker--jeans { right: 9%; bottom: 3%; width: 16%; max-height: 24%; }
-  .sticker--uniform { right: 10%; top: 5%; width: 15%; max-height: 19%; }
+  .book { min-height: 560px; }
+  .sticker--cap { left: 10%; top: 3%; width: clamp(56px, 19%, 98px); max-height: 24%; }
+  .sticker--hair { left: auto; right: 19%; top: 25%; width: clamp(56px, 19%, 98px); max-height: 19%; }
+  .sticker--selfie { left: 8%; top: 42%; width: 15%; max-height: 14%; }
+  .sticker--yellow { left: auto; right: 20%; top: auto; bottom: 4%; width: clamp(56px, 19%, 96px); max-height: 22%; }
+  .sticker--uniform { left: auto; right: 19%; top: 3%; bottom: auto; width: clamp(56px, 19%, 96px); max-height: 22%; }
+  .page--cover .cover__label { width: min(62%, 16rem); padding: 18px 10px 14px; transform: rotate(-2deg) translateX(4px); }
+  .cover__for { font-size: clamp(1.9rem, 8.5vw, 2.8rem); }
+  .sticker--eight { left: 10%; right: auto; top: auto; bottom: 4%; width: clamp(56px, 19%, 96px); max-height: 22%; }
+}
+
+@media (min-width: 390px) and (max-width: 480px) {
+  .page--cover .cover__label { width: min(62%, 16rem); }
+  .sticker--selfie { left: 8%; top: 42%; width: 15%; max-height: 14%; }
+}
+
+@media (max-width: 389px) {
+  .book { min-height: 580px; }
+  .page--cover .cover__label { width: min(64%, 16rem); }
+  .sticker--selfie { left: 8%; top: 42%; width: 15%; max-height: 14%; }
+}
+
+@media (max-width: 340px) {
+  .page--cover .cover__label { width: min(58%, 16rem); }
+  .sticker--selfie { left: 8%; top: 42%; width: 15%; max-height: 14%; }
+  .page--cover .cover__for { font-size: clamp(1.45rem, 7.5vw, 1.7rem); }
 }
 
 /* elastic band */
@@ -208,8 +226,8 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
 .cover__label {
   position: relative;
   z-index: 1;
-  width: min(82%, 20rem);
-  padding: 26px 18px 22px;
+  width: min(62%, 16rem);
+  padding: 22px 12px 18px;
   background: var(--paper);
   border-radius: 3px;
   transform: rotate(-2deg);
@@ -231,7 +249,7 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
   margin: 0;
   font-family: var(--hand);
   font-weight: 700;
-  font-size: clamp(2.4rem, 11vw, 3.4rem);
+  font-size: clamp(1.9rem, 8.5vw, 3rem);
   line-height: 1.05;
   color: var(--pencil);
   overflow-wrap: anywhere;

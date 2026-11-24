@@ -42,7 +42,7 @@ window.SKETCHBOOK = {
   drawings: [
     {
       src: "drawings/first drawing.jpg",
-      caption: "my first ever drawing for you and still my favorrite among all.",
+      caption: "My first ever drawing for you and still my favorite one.",
       alt: "btw thanks for being my muse."
     },
     {
@@ -63,7 +63,7 @@ window.SKETCHBOOK = {
   ],
 
   /* ---------- Small labels ---------- */
-  coverButton: "Open my sketchbook",
+  coverButton: "Open sketchbook",
   favoriteBadge: "my favorite ♡",
   noteLabel: "I just wanted to say something to you, so I made this for you:)",
 
