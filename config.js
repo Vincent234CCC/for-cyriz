@@ -73,10 +73,10 @@ window.SKETCHBOOK = {
 
     // Paragraphs shown before the confession line
     before: [
-      "Hello Cyriz hindi ko din alam kung paano ko sasabihin ng direkta sa'yo HAHAHAHHAHAH pero una sa lahat thank you if hanggang dito nakarating ka at binabasa mo 'to ngayon.",  
-      "I know na sobrang random na nagkakilala tayo, pero the first time na nakausap kita alam ko agad na pwede kitang pagkatiwalaan. Oo weirdo ng unang interaction ko sa'yo sabihin ko ba naman \"ay brownie bad dog...comeback here\" kahit na unggoy yung sinend ko na emoji HAHAHAHA. So ayon yung mga sumunod na conversation natin ay buo na agad tiwala ko sa'yo na kaya ko ng ikwento lahat even the smallest kind of detail about me na kahit sobrang random or mga secret nakekwento ko na agad sa'yo. I'm thankful kasi you gave me your trust too, na you let me to know some things from you kahit kakakilala palang natin and specially the time na you allow me to draw a piece of art like you. Sobrang ganda mo cy, kaya unang naisip ko agad ay ang iguhit ka lalo na yung mga matang mong ka'y ganda, naalala ko sinabi mo noong nakaraan \"good luck forgetting my eyes\" but how could I forget those eyes when they're one of the reasons I found myself and inspired me to draw again?",
-
-      "So ayun pasensya na kung sobrang gulo ng mga pinakita ko sa'yo sobrang nakakalito kasi kahit ako noong una litong-lito din. Hindi ko alam kung anong ginawa mo kung bakit ganto nalang biglang lumalim yung nararamdaman ko sa'yo."
+      "Hello Cyriz hindi ko din alam kung paano ko sasabihin ng direkta sa'yo, sobrang nahihiya ako HAHAHAHHAHAH pero una sa lahat thank you if hanggang dito nakarating ka at binabasa mo 'to ngayon. Sorry din pala if wala akong permission sa mga pics mo para gawin kong reference ko ha. So ayun, I know na sobrang random na nagkakilala tayo pero the first time na nakausap kita alam ko agad na pwede kitang pagkatiwalaan. Oo weirdo ng unang interaction ko sa'yo sabihin ko ba naman \"ay brownie bad dog...comeback here\" kahit na unggoy yung sinend ko na emoji HAHAHAHA. Then ayun yung mga sumunod na conversations natin ay buo na agad tiwala ko sa'yo na kaya ko ng ikwento lahat even the smallest kind of things about me, na kahit sobrang random or mga secret nakekwento ko na agad sa'yo and thank you kasi you did the same as well, you also shared some of your personal perspective and struggles in life, although I don't know everything about you yet at kakakilala palang natin pinagkatiwalaan mo rin ako especially yung time na you allowed me na gawin kitang muse for my drawing.",
+      "I really admire your beauty Ja. I've never seen a beauty like yours, so the first thing that I thought of was to draw you especially those gorgeous eye of yours. Naalala ko sinabi mo noong nakaraan \"good luck forgetting my eyes\" but how could I forget those eyes when they're one of the reasons I found myself and inspired me to draw again? Thank you kasi isa ka sa naging reason kung bakit sinubukan ko ulit na kahit wala na talaga akong time kasi sobrang busy ko kaya kong sumaglit basta ikaw yung iguguhit ko.",
+      "Anyway I have my thoughts na palaging gumgulo sa isipan ko, pasensya na pala kung sobrang gulo ng mga pinakita ko sa'yo, sobrang nakakalito na kahit ako noong una litong-lito din kung ano nga ba talaga 'tong nararamdaman ko sa'yo.",
+      "napapatanong ako sa sarili ko kung admiration lang ba 'to o gusto na talaga kita, hindi ko mapaliwanag kung ano, hindi ko din alam kung bakit gantong bigla nalang lumalim 'to."
     ],
 
     // The big, clear line
@@ -84,6 +84,9 @@ window.SKETCHBOOK = {
 
     // Paragraphs shown after the confession line
     after: [
+      "Wala man akong sapat na dahilan pero sigurado naman akong gusto kita, gusto kita Ja hindi lang dahil sa maganda ka but I really like your personality, your vibe, your humor and the way you care for.",
+      "Puno ako ng pangamba na baka sa pag-amin ko ay umalis ka, kung kaya't hindi ko magawang umamin kahit na sobrang halata na, pero sa tingin ko kahit na umamin man ako o hindi meron pa din talgang chance na aalis ka, kasi una palang sinabi mo na hindi kapa handa",
+      "Although binalaan mo na ako noong una palang na sinabi mong hindi kapa handa.",
       "Hindi mo kailangang sumagot ngayon, ha. Take your time. Bukas man, next week, o mas matagal pa, kapag ready ka na, nandito lang ako.",
       "At kahit ano pa ang maging sagot mo, okay lang talaga. Hindi magbabago yung pagtrato ko sa’yo. Masaya na akong nasabi ko na sa’yo."
     ],
