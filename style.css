@@ -7,9 +7,9 @@
   --cover-dark: #d9c7a8;
   --pencil: #4d4a47;
   --pencil-soft: #807a74;
-  --rose: #d4848f;
-  --rose-deep: #b8606e;
-  --rose-wash: #f6dfe1;
+  --rose: #c4474d;
+  --rose-deep: #9f2f36;
+  --rose-wash: #f3d9d6;
   --shadow: 0 1px 2px rgba(60, 45, 30, .12), 0 10px 30px rgba(60, 45, 30, .16);
 
   --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
@@ -30,7 +30,7 @@ body {
   background: #efe6d6;
   background-image:
     radial-gradient(circle at 20% 10%, rgba(255,255,255,.55), transparent 55%),
-    radial-gradient(circle at 80% 90%, rgba(212,132,143,.10), transparent 50%);
+    radial-gradient(circle at 80% 90%, rgba(196,71,77,.10), transparent 50%);
   color: var(--pencil);
   font-family: var(--write);
   -webkit-tap-highlight-color: transparent;
@@ -227,7 +227,7 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
   top: -11px; left: 50%;
   width: 92px; height: 22px;
   transform: translateX(-50%) rotate(3deg);
-  background: rgba(212,132,143,.45);
+  background: rgba(196,71,77,.45);
   border-left: 2px dotted rgba(255,255,255,.6);
   border-right: 2px dotted rgba(255,255,255,.6);
 }
@@ -257,10 +257,10 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
   color: #fff;
   font-family: var(--write);
   font-size: 1.05rem;
-  box-shadow: 0 3px 0 var(--rose-deep), 0 6px 14px rgba(184,96,110,.3);
+  box-shadow: 0 3px 0 var(--rose-deep), 0 6px 14px rgba(159,47,54,.3);
   transition: transform .15s, box-shadow .15s;
 }
-.btn-rose:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--rose-deep), 0 3px 8px rgba(184,96,110,.3); }
+.btn-rose:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--rose-deep), 0 3px 8px rgba(159,47,54,.3); }
 
 /* ===== Drawing pages ===== */
 .page__meta {
@@ -397,7 +397,7 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
   border-radius: 3px;
   background:
     linear-gradient(180deg, transparent 33%, rgba(0,0,0,.045) 33.3%, transparent 33.8%, transparent 66.4%, rgba(0,0,0,.045) 66.7%, transparent 67.2%),
-    repeating-linear-gradient(180deg, transparent 0 31px, rgba(212,132,143,.18) 31px 32px),
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(196,71,77,.18) 31px 32px),
     #fffdf8;
   background-attachment: local;
   box-shadow: 0 3px 12px rgba(60,45,30,.2);
@@ -521,7 +521,7 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
 
 /* ===== Continuous line art ===== */
 .art { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.art svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--rose-deep); stroke-width: 1.3px; stroke-linecap: round; stroke-linejoin: round; opacity: .5; }
+.art svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--rose-deep); stroke-width: 1.3px; stroke-linecap: round; stroke-linejoin: round; opacity: .45; }
 .art path { vector-effect: non-scaling-stroke; }
 .art--drawing svg, .art--note svg { opacity: .35; }
 
