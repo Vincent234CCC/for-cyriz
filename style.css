@@ -178,7 +178,7 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
 .page--cover .btn-rose { min-height: 44px; }
 
 @media (max-width: 480px) {
-  .book { min-height: 560px; }
+  .book { height: min(calc(100svh - 150px), calc((100vw - 32px) * 1.2)); min-height: 420px; }
   .page--cover .cover__label { width: min(62%, 16rem); padding: 18px 10px 14px; transform: rotate(-2deg) translateX(4px); }
   .cover__for { font-size: clamp(1.9rem, 8.5vw, 2.8rem); }
 }
@@ -188,7 +188,6 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
 }
 
 @media (max-width: 389px) {
-  .book { min-height: 580px; }
   .page--cover .cover__label { width: min(64%, 16rem); }
 }
 
