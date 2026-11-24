@@ -19,6 +19,43 @@
     return node;
   }
 
+
+  /* ---------- Continuous line art (decorative, static SVG) ---------- */
+  var BUTTERFLY = 'M0 0 C-4-10-14-14-16-8 C-18-2-8 2 0 0 C-6 4-12 10-8 12 C-4 14 0 6 0 0 C4 6 8 14 12 12 C16 10 10 4 0 0 C8 2 18-2 16-8 C14-14 4-10 0 0 M0 0 C0-5-3-9-6-10 M0 0 C1-5 4-9 7-10';
+  var SPARKLE = 'M0-4 C.5-1 1-.5 4 0 C1 .5 .5 1 0 4 C-.5 1-1 .5-4 0 C-1-.5-.5-1 0-4Z';
+  var ROSE = 'M0 0 C2-2 5 0 3 3 C0 6-6 3-5-2 C-4-8 6-9 9-3 C12 3 5 10-3 9 M-9 4 C-12-4-6-12 3-12 C12-12 15-2 11 5 C8 10 2 12-4 12 C-7 12-9 8-9 4Z M0 12 C-2 22 4 30 0 44 M0 30 C8 26 14 26 18 20 C12 20 4 22 0 30Z M-1 24 C-8 22-12 18-13 12 C-8 14-2 18-1 24Z';
+
+  var ART = {
+    cover:
+      '<path d="M-2 116 C12 118 18 100 30 104 C42 108 40 126 52 124 C64 122 62 104 74 106 C86 108 92 120 102 114"/>' +
+      '<g transform="translate(50 24) scale(1.05)"><path d="' + BUTTERFLY + '"/></g>' +
+      '<path d="M50 24 C52 34 44 40 48 48 C52 56 64 52 66 60 C68 68 58 72 60 80"/>' +
+      '<g transform="translate(42 118) rotate(-12) scale(.7)"><path d="' + BUTTERFLY + '"/></g>' +
+      '<path d="M42 118 C50 128 62 131 68 127 C74 123 71 116 66 118 C62 120 64 127 72 129 C82 131 92 129 102 124"/>' +
+      '<g transform="translate(18 60)"><path d="' + SPARKLE + '"/></g>' +
+      '<g transform="translate(84 84) scale(.7)"><path d="' + SPARKLE + '"/></g>' +
+      '<g transform="translate(30 90) scale(.5)"><path d="' + SPARKLE + '"/></g>',
+    drawing:
+      '<g transform="translate(82 12) rotate(14) scale(.8)"><path d="' + BUTTERFLY + '"/></g>' +
+      '<path d="M82 12 C76 22 84 30 78 40 C72 50 62 46 60 54"/>' +
+      '<path d="M-2 132 C10 134 14 122 24 124 C34 126 32 138 44 136 C56 134 54 126 62 128"/>' +
+      '<g transform="translate(12 112) scale(.6)"><path d="' + SPARKLE + '"/></g>' +
+      '<g transform="translate(88 126) scale(.8)"><path d="' + SPARKLE + '"/></g>',
+    note:
+      '<g transform="translate(78 108) rotate(8) scale(1.05)"><path d="' + ROSE + '"/></g>' +
+      '<g transform="translate(24 24) rotate(-10) scale(.9)"><path d="' + BUTTERFLY + '"/></g>' +
+      '<path d="M24 24 C30 34 22 42 28 52 C34 62 46 58 48 66"/>' +
+      '<g transform="translate(86 30) scale(.8)"><path d="' + SPARKLE + '"/></g>' +
+      '<g transform="translate(16 100) scale(.6)"><path d="' + SPARKLE + '"/></g>'
+  };
+
+  function lineArt(kind) {
+    var d = el("div", "art art--" + kind);
+    d.setAttribute("aria-hidden", "true");
+    d.innerHTML = '<svg viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" focusable="false">' + ART[kind] + '</svg>';
+    return d;
+  }
+
   var book = document.getElementById("book");
   var controls = document.getElementById("controls");
   var prevBtn = document.getElementById("prevBtn");
@@ -63,6 +100,7 @@
       go(1);
     });
 
+    page.appendChild(lineArt("cover"));
     page.appendChild(stickers);
     inner.appendChild(label);
     inner.appendChild(open);
@@ -74,6 +112,7 @@
   function buildDrawing(d, i) {
     var page = el("section", "page page--drawing");
     page.setAttribute("aria-label", "Drawing " + (i + 1));
+    page.appendChild(lineArt("drawing"));
     var inner = el("div", "page__inner");
 
     var meta = el("div", "page__meta");
@@ -109,6 +148,7 @@
   function buildNote() {
     var page = el("section", "page page--note");
     page.setAttribute("aria-label", "A note for you");
+    page.appendChild(lineArt("note"));
     var inner = el("div", "page__inner");
 
     var note = el("button", "folded-note");
