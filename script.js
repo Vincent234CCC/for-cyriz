@@ -101,7 +101,6 @@
     inner.appendChild(meta);
     inner.appendChild(frame);
     if (caption) inner.appendChild(el("p", "caption", caption));
-    inner.appendChild(el("span", "hint", i === 0 ? "tap to see it full · swipe or tap › to flip" : "tap to see it full"));
     page.appendChild(inner);
     return page;
   }

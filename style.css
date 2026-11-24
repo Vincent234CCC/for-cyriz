@@ -103,9 +103,9 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
   -webkit-backface-visibility: hidden;
   transition:
     transform var(--turn) cubic-bezier(.45,.05,.3,1),
-    box-shadow var(--turn),
     visibility 0s linear 0s;
   overflow: hidden;
+  will-change: transform;
 }
 
 /* spiral binding */
@@ -121,11 +121,9 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
 
 .page.is-turned {
   transform: rotateY(-100deg);
-  box-shadow: 0 0 0 rgba(0,0,0,0);
   visibility: hidden;
   transition:
     transform var(--turn) cubic-bezier(.45,.05,.3,1),
-    box-shadow var(--turn),
     visibility 0s linear var(--turn);
 }
 .page.is-far { visibility: hidden; }
@@ -165,12 +163,9 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
   max-height: 27%;
   object-fit: contain;
   transform: rotate(var(--tilt, 0deg));
-  filter:
-    drop-shadow(1px 0 0 #fffdf8)
-    drop-shadow(-1px 0 0 #fffdf8)
-    drop-shadow(0 1px 0 #fffdf8)
-    drop-shadow(0 -1px 0 #fffdf8)
-    drop-shadow(0 3px 4px rgba(60,45,30,.28));
+  filter: drop-shadow(0 0 1px #fffdf8) drop-shadow(0 2px 3px rgba(60,45,30,.28));
+  will-change: transform;
+  backface-visibility: hidden;
 }
 .sticker--cap { left: 8%; top: 3%; width: 18%; max-height: 34%; --tilt: -7deg; }
 .sticker--hair { right: 8%; top: 30%; width: 21%; max-height: 26%; --tilt: 6deg; }
@@ -184,30 +179,21 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
 
 @media (max-width: 480px) {
   .book { min-height: 560px; }
-  .sticker--cap { left: 10%; top: 3%; width: clamp(56px, 19%, 98px); max-height: 24%; }
-  .sticker--hair { left: auto; right: 19%; top: 25%; width: clamp(56px, 19%, 98px); max-height: 19%; }
-  .sticker--selfie { left: 8%; top: 42%; width: 15%; max-height: 14%; }
-  .sticker--yellow { left: auto; right: 20%; top: auto; bottom: 4%; width: clamp(56px, 19%, 96px); max-height: 22%; }
-  .sticker--uniform { left: auto; right: 19%; top: 3%; bottom: auto; width: clamp(56px, 19%, 96px); max-height: 22%; }
   .page--cover .cover__label { width: min(62%, 16rem); padding: 18px 10px 14px; transform: rotate(-2deg) translateX(4px); }
   .cover__for { font-size: clamp(1.9rem, 8.5vw, 2.8rem); }
-  .sticker--eight { left: 10%; right: auto; top: auto; bottom: 4%; width: clamp(56px, 19%, 96px); max-height: 22%; }
 }
 
 @media (min-width: 390px) and (max-width: 480px) {
   .page--cover .cover__label { width: min(62%, 16rem); }
-  .sticker--selfie { left: 8%; top: 42%; width: 15%; max-height: 14%; }
 }
 
 @media (max-width: 389px) {
   .book { min-height: 580px; }
   .page--cover .cover__label { width: min(64%, 16rem); }
-  .sticker--selfie { left: 8%; top: 42%; width: 15%; max-height: 14%; }
 }
 
 @media (max-width: 340px) {
   .page--cover .cover__label { width: min(58%, 16rem); }
-  .sticker--selfie { left: 8%; top: 42%; width: 15%; max-height: 14%; }
   .page--cover .cover__for { font-size: clamp(1.45rem, 7.5vw, 1.7rem); }
 }
 
@@ -311,7 +297,6 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
   width: 100%;
   height: 100%;
   object-fit: contain;          /* never crops the artwork */
-  filter: drop-shadow(0 2px 5px rgba(60,45,30,.18));
 }
 .drawing__missing {
   position: absolute;
