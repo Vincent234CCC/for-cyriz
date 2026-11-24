@@ -94,8 +94,13 @@
       img.loading = "eager";
       img.fetchPriority = "high";
       img.addEventListener("load", function () { img.classList.add("is-ready"); });
+      img.addEventListener("error", function () {
+        if (img.dataset.fallbackUsed) return;
+        img.dataset.fallbackUsed = "true";
+        img.src = "images/stickers/optimized/" + sticker[0];
+      });
       stickers.appendChild(img);
-      img.src = "images/stickers/optimized/" + sticker[0];
+      img.src = "images/stickers/optimized/" + sticker[0].replace(/\.png$/i, ".webp");
     });
 
     var open = el("button", "btn-rose", C.coverButton || "Open my sketchbook");
