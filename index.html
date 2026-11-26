@@ -12,6 +12,17 @@
   <link rel="preload" as="image" href="images/stickers/optimized/cyriz-yellow-top.webp" fetchpriority="high">
   <link rel="preload" as="image" href="images/stickers/optimized/cyriz-school-uniform.webp" fetchpriority="high">
   <link rel="preload" as="image" href="images/stickers/optimized/cyriz-8-beach-cap.webp" fetchpriority="high">
+  <script>
+    /* Hide the page until the handwriting fonts are ready (prevents the flash of fallback "calligraphy" font on slow phones). */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("fonts-pending");
+      var done = false;
+      function reveal() { if (done) return; done = true; d.classList.remove("fonts-pending"); }
+      window.__revealPage = reveal;
+      setTimeout(reveal, 3000); // never keep her waiting if the fonts are slow or blocked
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">

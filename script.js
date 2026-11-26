@@ -377,4 +377,15 @@
   }
 
   layout();
+
+  /* ---------- Reveal once the fonts are ready ---------- */
+  (function () {
+    var reveal = window.__revealPage || function () {};
+    if (!document.fonts || !document.fonts.load) { reveal(); return; }
+    Promise.all([
+      document.fonts.load('700 1em "Caveat"'),
+      document.fonts.load('500 1em "Caveat"'),
+      document.fonts.load('1em "Patrick Hand"')
+    ]).then(reveal, reveal);
+  })();
 })();

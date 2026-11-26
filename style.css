@@ -27,6 +27,7 @@ html, body {
 }
 
 body {
+  transition: opacity .4s ease;
   background: #efe6d6;
   background-image:
     radial-gradient(circle at 20% 10%, rgba(255,255,255,.55), transparent 55%),
@@ -531,3 +532,5 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
   text-indent: 1.8em;
   overflow-wrap: break-word;
 }
+/* Page stays invisible until the handwriting fonts load (see index.html / script.js) */
+html.fonts-pending body { opacity: 0; }
