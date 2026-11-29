@@ -88,7 +88,7 @@ window.SKETCHBOOK = {
     src: "doomsday.jpg",
     sticker: "",   // optional ticket sticker beside the poster ("" = none)
     tickets: ["images/doomsday1.png"],
-    question: "btw doomsdate ano tara?",
+    question: "doomsdate ano tara?",
     yesLabel: "Yes",
     noLabel: "No",
     noReplies: [
@@ -103,6 +103,12 @@ window.SKETCHBOOK = {
     answerLink: "",
     answerLabel: "I-send kay Beans ♡",
     alt: "Avengers: Doomsday poster"
+  },
+
+  /* ---------- White rose page (after the drawings) ----------
+     note: the line shown under the rose.  "" = no note.            */
+  rose: {
+    note: "btw here's a white  rose  for you, digital nalang muna wala pa ako budget e HASHAHAHA"
   },
 
   /* ---------- Small labels ---------- */

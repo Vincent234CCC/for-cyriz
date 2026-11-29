@@ -23,7 +23,8 @@
   /* ---------- Continuous line art (decorative, static SVG) ---------- */
   var BUTTERFLY = 'M0 0 C-4-10-14-14-16-8 C-18-2-8 2 0 0 C-6 4-12 10-8 12 C-4 14 0 6 0 0 C4 6 8 14 12 12 C16 10 10 4 0 0 C8 2 18-2 16-8 C14-14 4-10 0 0 M0 0 C0-5-3-9-6-10 M0 0 C1-5 4-9 7-10';
   var SPARKLE = 'M0-4 C.5-1 1-.5 4 0 C1 .5 .5 1 0 4 C-.5 1-1 .5-4 0 C-1-.5-.5-1 0-4Z';
-  var ROSE = 'M0 0 C2-2 5 0 3 3 C0 6-6 3-5-2 C-4-8 6-9 9-3 C12 3 5 10-3 9 M-9 4 C-12-4-6-12 3-12 C12-12 15-2 11 5 C8 10 2 12-4 12 C-7 12-9 8-9 4Z M0 12 C-2 22 4 30 0 44 M0 30 C8 26 14 26 18 20 C12 20 4 22 0 30Z M-1 24 C-8 22-12 18-13 12 C-8 14-2 18-1 24Z';
+  var ROSE_BLOOM = 'M0 0 C2-2 5 0 3 3 C0 6-6 3-5-2 C-4-8 6-9 9-3 C12 3 5 10-3 9 M-9 4 C-12-4-6-12 3-12 C12-12 15-2 11 5 C8 10 2 12-4 12 C-7 12-9 8-9 4Z';
+  var ROSE_STEM = 'M0 12 C-2 22 4 30 0 44 M0 30 C8 26 14 26 18 20 C12 20 4 22 0 30Z M-1 24 C-8 22-12 18-13 12 C-8 14-2 18-1 24Z';
 
   var ART = {
     cover:
@@ -42,7 +43,7 @@
       '<g transform="translate(12 112) scale(.6)"><path d="' + SPARKLE + '"/></g>' +
       '<g transform="translate(88 126) scale(.8)"><path d="' + SPARKLE + '"/></g>',
     note:
-      '<g transform="translate(78 108) rotate(8) scale(1.05)"><path d="' + ROSE + '"/></g>' +
+      '<g transform="translate(78 108) rotate(8) scale(1.05)"><path d="' + ROSE_BLOOM + ' ' + ROSE_STEM + '"/></g>' +
       '<g transform="translate(24 24) rotate(-10) scale(.9)"><path d="' + BUTTERFLY + '"/></g>' +
       '<path d="M24 24 C30 34 22 42 28 52 C34 62 46 58 48 66"/>' +
       '<g transform="translate(86 30) scale(.8)"><path d="' + SPARKLE + '"/></g>' +
@@ -191,7 +192,7 @@
   }
 
 
-  /* ---------- Doomsday invitation page (before the note) ---------- */
+  /* ---------- Doomsday invitation page (before the letter) ---------- */
   function loadWithFallback(img, src, onFail) {
     // If the file isn't at the given path, also look in /images and /drawings.
     var tries = [src];
@@ -293,7 +294,6 @@
       if (said !== "yes" || ticketsLoaded < 1) return;
       posterBtn.hidden = true;
       ticketBox.hidden = false;
-      page.classList.toggle("has-single-ticket", T.tickets.length === 1);
     }
 
     function startTickets() {
@@ -384,13 +384,13 @@
     var box = el("div", "heart-burst");
     box.setAttribute("aria-hidden", "true");
     var glyphs = ["♡", "♥", "♡", "♥", "❤"];
-    for (var i = 0; i < 36; i++) {
+    for (var i = 0; i < 26; i++) {
       var h = el("span", "heart-burst__bit heart-burst__bit--" + (i % 3), glyphs[i % glyphs.length]);
       h.style.left = (38 + Math.random() * 24).toFixed(1) + "%";
       h.style.setProperty("--dx", ((Math.random() - 0.5) * 220).toFixed(0) + "px");
       h.style.setProperty("--rise", (260 + Math.random() * 220).toFixed(0) + "px");
       h.style.setProperty("--spin", ((Math.random() - 0.5) * 50).toFixed(0) + "deg");
-      h.style.fontSize = (20 + Math.random() * 26).toFixed(0) + "px";
+      h.style.fontSize = (14 + Math.random() * 22).toFixed(0) + "px";
       h.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
       h.style.animationDuration = (2 + Math.random() * 1.4).toFixed(2) + "s";
       box.appendChild(h);
@@ -460,11 +460,60 @@
     return page;
   }
 
+  /* ---------- White rose page ---------- */
+  function buildRosePage() {
+    var page = el("section", "page page--rose");
+    page.setAttribute("aria-label", "A white rose");
+    page.appendChild(lineArt("drawing"));
+
+    var inner = el("div", "page__inner");
+    var canvas = el("canvas", "white-rose__canvas");
+    canvas.setAttribute("aria-hidden", "true");
+
+    var drawing = el("div", "white-rose__drawing");
+    drawing.hidden = true;
+    drawing.setAttribute("aria-hidden", "true");
+    drawing.innerHTML = '<svg viewBox="-18 -16 40 64" focusable="false">' +
+      '<path class="white-rose__stem" d="' + ROSE_STEM + '"/>' +
+      '<path class="white-rose__bloom" d="' + ROSE_BLOOM + '"/></svg>';
+
+    function showDrawing() {
+      canvas.hidden = true;
+      drawing.hidden = false;
+    }
+
+    var renderer = window.RoseGL && window.RoseGL.create(canvas, { onFail: showDrawing });
+    if (renderer) {
+      canvas.addEventListener("webglcontextlost", function () {
+        renderer.stop();
+        showDrawing();
+      });
+    } else {
+      showDrawing();
+    }
+
+    inner.appendChild(canvas);
+    inner.appendChild(drawing);
+    var roseNote = (C.rose && C.rose.note) || "";
+    if (roseNote) inner.appendChild(el("p", "white-rose__note", roseNote));
+    page.appendChild(inner);
+    return {
+      element: page,
+      setActive: function (active) {
+        if (!renderer || canvas.hidden) return;
+        if (active) renderer.start();
+        else renderer.stop();
+      }
+    };
+  }
+
   /* ---------- Build the book ---------- */
   pages.push(buildCover());
   drawings.forEach(function (d, i) { pages.push(buildDrawing(d, i)); });
+  var rosePage = buildRosePage();
+  pages.push(rosePage.element);
   if (C.doomsday && C.doomsday.src) pages.push(buildDoomsday(C.doomsday));
-  pages.push(buildNote());
+  pages.push(buildNote());   // the letter is the last page
   pages.forEach(function (p) { book.appendChild(p); });
 
   var total = pages.length - 1; // pages after the cover
@@ -478,6 +527,7 @@
       p.setAttribute("aria-hidden", active ? "false" : "true");
       if ("inert" in p) p.inert = !active;
     });
+    rosePage.setActive(pages[current] === rosePage.element);
     controls.classList.toggle("is-hidden", current === 0);
     prevBtn.disabled = current <= 0;
     nextBtn.disabled = current >= pages.length - 1;
