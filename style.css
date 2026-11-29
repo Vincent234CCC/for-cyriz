@@ -534,3 +534,23 @@ button:focus-visible { outline: 2px dashed var(--rose-deep); outline-offset: 3px
 }
 /* Page stays invisible until the handwriting fonts load (see index.html / script.js) */
 html.fonts-pending body { opacity: 0; }
+/* ===== Reference sticker on drawing pages ===== */
+.ref-sticker {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  right: 14px;
+  width: auto;
+  height: auto;
+  max-width: 24%;
+  max-height: 76px;
+  object-fit: contain;
+  pointer-events: none;
+  visibility: hidden;
+  transform: rotate(6deg);
+  filter: drop-shadow(0 0 1.5px #fffdf8) drop-shadow(0 0 1.5px #fffdf8) drop-shadow(0 0 1.5px #fffdf8) drop-shadow(0 0 1.5px #fffdf8) drop-shadow(0 2px 3px rgba(60,45,30,.28));
+}
+.ref-sticker--b { transform: rotate(-6deg); }
+.ref-sticker.is-ready { visibility: visible; }
+/* leave a band at the top of the page so the sticker never covers the drawing */
+.page--drawing.has-sticker .page__meta { min-height: 66px; align-items: flex-start; }

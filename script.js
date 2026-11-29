@@ -118,11 +118,40 @@
     return page;
   }
 
+
+  /* ---------- Reference sticker on a drawing page ----------
+     config: sticker: "cyriz-hand-in-hair"  (file name in images/stickers, no extension) */
+  function referenceSticker(name, alt, index) {
+    var img = new Image();
+    img.className = "ref-sticker " + (index % 2 ? "ref-sticker--b" : "ref-sticker--a");
+    img.alt = alt || "";
+    img.draggable = false;
+    img.decoding = "async";
+    var tries = [
+      "images/stickers/optimized/" + name + ".webp",
+      "images/stickers/optimized/" + name + ".png",
+      "images/stickers/" + name + ".png"
+    ];
+    var n = 0;
+    img.addEventListener("error", function () {
+      n += 1;
+      if (n < tries.length) img.src = tries[n];
+      else img.remove();
+    });
+    img.addEventListener("load", function () { img.classList.add("is-ready"); });
+    img.src = tries[0];
+    return img;
+  }
+
   /* ---------- Drawing page ---------- */
   function buildDrawing(d, i) {
     var page = el("section", "page page--drawing");
     page.setAttribute("aria-label", "Drawing " + (i + 1));
     page.appendChild(lineArt("drawing"));
+    if (d.sticker) {
+      page.classList.add("has-sticker");
+      page.appendChild(referenceSticker(d.sticker, d.stickerAlt, i));
+    }
     var inner = el("div", "page__inner");
 
     var meta = el("div", "page__meta");
