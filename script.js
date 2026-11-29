@@ -127,11 +127,18 @@
     img.alt = alt || "";
     img.draggable = false;
     img.decoding = "async";
-    var tries = [
-      "images/stickers/optimized/" + name + ".webp",
-      "images/stickers/optimized/" + name + ".png",
-      "images/stickers/" + name + ".png"
-    ];
+    var tries;
+    if (/\.[a-z0-9]+$/i.test(name)) {
+      // a full file name (with extension): look in the usual folders
+      tries = [name];
+      if (name.indexOf("/") === -1) tries.push("images/stickers/" + name, "images/" + name, "drawings/" + name);
+    } else {
+      tries = [
+        "images/stickers/optimized/" + name + ".webp",
+        "images/stickers/optimized/" + name + ".png",
+        "images/stickers/" + name + ".png"
+      ];
+    }
     var n = 0;
     img.addEventListener("error", function () {
       n += 1;
@@ -183,6 +190,215 @@
     return page;
   }
 
+
+  /* ---------- Doomsday invitation page (before the note) ---------- */
+  function loadWithFallback(img, src, onFail) {
+    // If the file isn't at the given path, also look in /images and /drawings.
+    var tries = [src];
+    if (src.indexOf("/") === -1) tries.push("images/" + src, "drawings/" + src);
+    var n = 0;
+    img.addEventListener("error", function () {
+      n += 1;
+      if (n < tries.length) img.src = tries[n];
+      else if (onFail) onFail();
+    });
+    img.src = tries[0];
+  }
+
+  function buildDoomsday(cfg) {
+    var T = {
+      question: cfg.question || "btw doomsdate ano tara?",
+      yesLabel: cfg.yesLabel || "Yes",
+      noLabel: cfg.noLabel || "No",
+      noReplies: Array.isArray(cfg.noReplies) ? cfg.noReplies : [],
+      kindNote: cfg.kindNote || "",
+      softNoLabel: cfg.softNoLabel || "Next time nalang",
+      softNoReply: cfg.softNoReply || "",
+      yesReply: cfg.yesReply || "Yay!",
+      tickets: Array.isArray(cfg.tickets) ? cfg.tickets : [],
+      answerLink: cfg.answerLink || "",
+      answerLabel: cfg.answerLabel || "I-send kay Beans"
+    };
+
+    var page = el("section", "page page--drawing page--date");
+    page.setAttribute("aria-label", "An invitation");
+    page.appendChild(lineArt("drawing"));
+    var inner = el("div", "page__inner");
+
+    /* --- picture area: the poster, later swapped for the tickets --- */
+    var media = el("div", "date__media");
+
+    var posterBtn = el("button", "drawing date__poster");
+    posterBtn.type = "button";
+    posterBtn.setAttribute("aria-label", "View full poster");
+    var poster = new Image();
+    poster.alt = fill(cfg.alt || "Avengers: Doomsday poster");
+    poster.decoding = "async";
+    poster.draggable = false;
+    loadWithFallback(poster, cfg.src, function () {
+      posterBtn.disabled = true;
+      posterBtn.innerHTML = "";
+      posterBtn.appendChild(el("div", "drawing__missing", "Hindi mahanap ang larawan:\n" + cfg.src));
+    });
+    posterBtn.appendChild(poster);
+    posterBtn.addEventListener("click", function () {
+      openLightbox(poster.getAttribute("src"), poster.alt, T.question);
+    });
+
+    var ticketBox = el("div", "date__tickets");
+    ticketBox.hidden = true;
+
+    media.appendChild(posterBtn);
+    media.appendChild(ticketBox);
+    /* The ticket sticker is NOT shown at first. It loads quietly in the background
+       and is only added beside the poster when she taps Yes (see the Yes button below). */
+    var dateSticker = null;
+    if (cfg.sticker) {
+      dateSticker = referenceSticker(cfg.sticker, cfg.stickerAlt || "", 1);
+      dateSticker.classList.add("ref-sticker--date");
+    }
+
+    /* --- message bubble --- */
+    var bubble = el("p", "date__bubble", T.question);
+    bubble.setAttribute("aria-live", "polite");
+
+    /* --- buttons --- */
+    var actions = el("div", "date__actions");
+    var yesBtn = el("button", "btn-rose date__yes", T.yesLabel);
+    yesBtn.type = "button";
+    var noBtn = el("button", "btn-ghost date__no", T.noLabel);
+    noBtn.type = "button";
+    actions.appendChild(yesBtn);
+    actions.appendChild(noBtn);
+
+    inner.appendChild(media);
+    inner.appendChild(bubble);
+    inner.appendChild(actions);
+    page.appendChild(inner);
+
+    /* --- behaviour --- */
+    var noCount = 0;
+    var said = "asking"; // asking | yes | soft
+    var ticketsStarted = false;
+    var ticketsLoaded = 0;
+
+    function say(text) {
+      bubble.textContent = text;
+      bubble.classList.remove("is-pop");
+      void bubble.offsetWidth; // restart the little pop animation
+      bubble.classList.add("is-pop");
+    }
+
+    function showTickets() {
+      if (said !== "yes" || ticketsLoaded < 1) return;
+      posterBtn.hidden = true;
+      ticketBox.hidden = false;
+      page.classList.toggle("has-single-ticket", T.tickets.length === 1);
+    }
+
+    function startTickets() {
+      if (ticketsStarted) return;
+      ticketsStarted = true;
+      T.tickets.forEach(function (src, i) {
+        var t = new Image();
+        t.className = "date__ticket " + (i % 2 ? "date__ticket--b" : "date__ticket--a");
+        t.alt = "Avengers: Doomsday ticket";
+        t.decoding = "async";
+        t.draggable = false;
+        t.addEventListener("load", function () {
+          ticketsLoaded += 1;
+          ticketBox.appendChild(t);
+          showTickets();
+        });
+        loadWithFallback(t, src);
+      });
+    }
+
+    function confetti() {
+      var box = el("div", "date__confetti");
+      box.setAttribute("aria-hidden", "true");
+      var bits = ["♡", "♥", "✦", "★"];
+      for (var i = 0; i < 22; i++) {
+        var b = el("span", "date__bit date__bit--" + (i % 3), bits[i % bits.length]);
+        b.style.left = (Math.random() * 100).toFixed(1) + "%";
+        b.style.animationDelay = (Math.random() * 0.9).toFixed(2) + "s";
+        b.style.animationDuration = (2.2 + Math.random() * 1.6).toFixed(2) + "s";
+        b.style.fontSize = (14 + Math.random() * 14).toFixed(0) + "px";
+        box.appendChild(b);
+      }
+      page.appendChild(box);
+      setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 5000);
+    }
+
+    function finish() {
+      actions.innerHTML = "";
+      actions.classList.add("is-done");
+      if (T.answerLink) {
+        var a = el("a", "btn-rose", T.answerLabel);
+        a.href = T.answerLink;
+        a.target = "_blank";
+        a.rel = "noopener";
+        actions.appendChild(a);
+      }
+    }
+
+    yesBtn.addEventListener("click", function () {
+      said = "yes";
+      startTickets();
+      say(T.yesReply);
+      confetti();
+      finish();
+      showTickets();
+      if (dateSticker && !dateSticker.parentNode) {
+        dateSticker.classList.add("is-popping");
+        media.appendChild(dateSticker);
+      }
+    });
+
+    noBtn.addEventListener("click", function () {
+      startTickets();
+      noCount += 1;
+      if (noCount <= T.noReplies.length) {
+        say(T.noReplies[noCount - 1]);
+        // the Yes button grows a little every time she says no
+        yesBtn.style.setProperty("--grow", Math.min(1.3, 1 + noCount * 0.08).toFixed(2));
+        return;
+      }
+      if (said === "asking" && T.kindNote && !noBtn.dataset.soft) {
+        // gentle way out: no pressure
+        noBtn.dataset.soft = "1";
+        say(T.kindNote);
+        noBtn.textContent = T.softNoLabel;
+        return;
+      }
+      said = "soft";
+      say(T.softNoReply || T.kindNote);
+      finish();
+    });
+
+    return page;
+  }
+
+  /* ---------- Heart burst when the note is opened ---------- */
+  function heartBurst(page) {
+    var box = el("div", "heart-burst");
+    box.setAttribute("aria-hidden", "true");
+    var glyphs = ["♡", "♥", "♡", "♥", "❤"];
+    for (var i = 0; i < 36; i++) {
+      var h = el("span", "heart-burst__bit heart-burst__bit--" + (i % 3), glyphs[i % glyphs.length]);
+      h.style.left = (38 + Math.random() * 24).toFixed(1) + "%";
+      h.style.setProperty("--dx", ((Math.random() - 0.5) * 220).toFixed(0) + "px");
+      h.style.setProperty("--rise", (260 + Math.random() * 220).toFixed(0) + "px");
+      h.style.setProperty("--spin", ((Math.random() - 0.5) * 50).toFixed(0) + "deg");
+      h.style.fontSize = (20 + Math.random() * 26).toFixed(0) + "px";
+      h.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
+      h.style.animationDuration = (2 + Math.random() * 1.4).toFixed(2) + "s";
+      box.appendChild(h);
+    }
+    page.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 4500);
+  }
+
   /* ---------- Note / letter page ---------- */
   function buildNote() {
     var page = el("section", "page page--note");
@@ -229,6 +445,7 @@
 
     note.addEventListener("click", function () {
       note.classList.add("is-opening");
+      heartBurst(page);
       setTimeout(function () {
         note.hidden = true;
         art.hidden = false;
@@ -246,6 +463,7 @@
   /* ---------- Build the book ---------- */
   pages.push(buildCover());
   drawings.forEach(function (d, i) { pages.push(buildDrawing(d, i)); });
+  if (C.doomsday && C.doomsday.src) pages.push(buildDoomsday(C.doomsday));
   pages.push(buildNote());
   pages.forEach(function (p) { book.appendChild(p); });
 

@@ -554,3 +554,151 @@ html.fonts-pending body { opacity: 0; }
 .ref-sticker.is-ready { visibility: visible; }
 /* leave a band at the top of the page so the sticker never covers the drawing */
 .page--drawing.has-sticker .page__meta { min-height: 66px; align-items: flex-start; }
+/* ===== Doomsday invitation page ===== */
+.page--date .page__inner { padding-top: 26px; gap: 10px; }
+.date__media { position: relative; flex: 1 1 auto; width: 100%; min-height: 0; }
+.date__poster { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; }
+.date__poster img {
+  transform: rotate(-1.5deg);
+  filter: drop-shadow(0 4px 8px rgba(60,45,30,.35));
+}
+.date__poster::before {
+  /* washi tape */
+  content: "";
+  position: absolute;
+  top: -8px; left: 50%;
+  z-index: 2;
+  width: 84px; height: 20px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(196,71,77,.5);
+  border-left: 2px dotted rgba(255,255,255,.6);
+  border-right: 2px dotted rgba(255,255,255,.6);
+}
+.date__poster[hidden], .date__tickets[hidden] { display: none; }
+
+.date__tickets {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0;
+}
+.date__ticket {
+  display: block;
+  max-width: 94%;
+  max-height: 48%;
+  object-fit: contain;
+  margin-top: -6px;
+  border-radius: 4px;
+  filter: drop-shadow(0 3px 6px rgba(60,45,30,.35));
+  animation: ticketIn .7s cubic-bezier(.3,.8,.3,1) both;
+}
+.date__ticket--a { transform: rotate(-3deg); }
+.date__ticket--b { transform: rotate(2.5deg); animation-delay: .25s; }
+
+.has-single-ticket .page__inner { justify-content: center; gap: 16px; }
+.has-single-ticket .date__media { flex: 0 1 auto; }
+.has-single-ticket .date__tickets { position: static; }
+.has-single-ticket .date__ticket {
+  max-height: 12rem;
+  margin-top: 0;
+  transform: none;
+}
+.has-single-ticket .date__actions:empty { display: none; }
+
+@keyframes ticketIn {
+  from { opacity: 0; translate: 0 24px; scale: .92; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+.date__bubble {
+  margin: 0;
+  min-height: 2.4em;
+  display: flex; align-items: center; justify-content: center;
+  max-width: 26rem;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: clamp(1.45rem, 6vw, 1.9rem);
+  line-height: 1.1;
+  text-align: center;
+  color: var(--rose-deep);
+}
+.date__bubble.is-pop { animation: pop .35s ease-out both; }
+@keyframes pop { 0% { opacity: 0; transform: scale(.9); } 100% { opacity: 1; transform: scale(1); } }
+
+.date__actions {
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px;
+  min-height: 52px;
+}
+.date__actions .btn-rose, .btn-ghost { min-height: 44px; min-width: 96px; }
+.date__yes { transform: scale(var(--grow, 1)); transition: transform .3s cubic-bezier(.3,1.4,.5,1), box-shadow .15s; }
+.date__yes:active { transform: scale(var(--grow, 1)) translateY(2px); }
+.btn-ghost {
+  padding: .6em 1.3em;
+  border: 1.5px solid var(--rose);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--rose-deep);
+  font-family: var(--write);
+  font-size: 1.05rem;
+}
+.btn-ghost:active { background: var(--rose-wash); }
+.date__actions a.btn-rose { display: inline-block; text-decoration: none; line-height: 1.4; }
+
+/* little celebration when she says yes */
+.date__confetti { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+.date__bit {
+  position: absolute; top: -8%;
+  animation: bitFall linear both;
+}
+.date__bit--0 { color: var(--rose); }
+.date__bit--1 { color: #5da24a; }
+.date__bit--2 { color: var(--rose-deep); }
+@keyframes bitFall {
+  0%   { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(560px) rotate(260deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .date__bit, .date__ticket, .date__bubble.is-pop { animation: none !important; }
+}
+
+/* ===== Heart effect when the note opens ===== */
+.heart-burst { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+.heart-burst__bit {
+  position: absolute;
+  top: 52%;
+  line-height: 1;
+  opacity: 0;
+  animation: heartRise ease-out both;
+}
+.heart-burst__bit--0 { color: var(--rose); }
+.heart-burst__bit--1 { color: var(--rose-deep); }
+.heart-burst__bit--2 { color: #e5848a; }
+@keyframes heartRise {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.4) rotate(0); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx, 0), calc(var(--rise, 300px) * -1)) scale(1.1) rotate(var(--spin, 0)); }
+}
+@media (prefers-reduced-motion: reduce) { .heart-burst__bit { animation: none !important; } }
+
+/* sticker on the Doomsdate page: sits beside the poster */
+.date__media .ref-sticker--date {
+  top: auto;
+  bottom: -10px;
+  right: -16px;
+  max-width: 30%;
+  max-height: 36%;
+  z-index: 4;
+  transform: rotate(7deg);
+}
+/* the sticker pops in only after she says Yes */
+.date__media .ref-sticker--date.is-popping {
+  animation: stickerPop .7s cubic-bezier(.3,1.4,.5,1) .25s both;
+}
+@keyframes stickerPop {
+  from { opacity: 0; scale: .3; translate: 0 -14px; }
+  to   { opacity: 1; scale: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .date__media .ref-sticker--date.is-popping { animation: none !important; }
+}

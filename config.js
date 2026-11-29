@@ -49,29 +49,61 @@ window.SKETCHBOOK = {
     },
     {
       src: "drawings/drawing 2.jpg",
-      caption: "Nung nag-iisip ka nang malalim. Ang cute mo pala pag seryoso.",
+      caption: "One of my favorite drawings of you, I like how it turned out such a baddie.",
       alt: "Pencil drawing of her",
       sticker: "cyriz-7-selfie"
     },
     {
       src: "drawings/drawing 3.jpg",
-      caption: "Ilang beses ko 'tong inulit kasi gusto ko perfect.",
+      caption: "Really love your pose on this one, looks simpler but dito ako pinaka nahirapan kasi sobrang messy ng strokes ko HAHAHAHHAHA.",
       alt: "Pencil drawing of her",
       sticker: "cyriz-hand-in-hair"
     },
     {
       src: "drawings/drawing 4.jpg",
-      caption: "Hindi pa rin kasing ganda ng totoo.",
+      caption: "My 2nd drawing that I ask on you, hindi man ganon ka accurate pero still one of my best.",
       alt: "Pencil drawing of her",
       sticker: "cyriz-close-selfie"
     },
     {
       src: "drawings/drawing 5.jpg",
-      caption: "",
-      alt: "Pencil drawing of her",
+      caption: "Did it in a rush, sinaglit ko lang magdrawing habang nagawa ng research HAHAHAHHAHA. This is the last one so far but I hope to add more soon.",
+      alt: "Did it in a rush, sinaglit ko lang magdrawing habang nagawa ng research HAHAHAHHAHA. This is the last one so far but I hope to add more .",
       sticker: "cyriz-yellow-top"
     }
   ],
+
+  /* ---------- Doomsdate invitation (before the note) ----------
+     src:      the poster image (put it in the project folder; /images and
+               /drawings are checked too).
+     tickets:  the ticket images shown AFTER she says yes, e.g.
+               ["ticket-1.jpg", "ticket-2.jpg"]  (leave [] to just keep the poster)
+     question: the first thing she sees.
+     noReplies: what shows each time she taps No (in order).
+     kindNote: shown after the last reply so she always has a gentle way out.
+     answerLink: optional. A link that opens when she's done, so YOU get her answer
+               (e.g. your Messenger link https://m.me/yourusername). "" = no button.
+     Remove this whole block to hide the page.                                  */
+  doomsday: {
+    src: "doomsday.jpg",
+    sticker: "",   // optional ticket sticker beside the poster ("" = none)
+    tickets: ["images/doomsday1.png"],
+    question: "btw doomsdate ano tara?",
+    yesLabel: "Yes",
+    noLabel: "No",
+    noReplies: [
+      "ay bakit no",
+      "payag kana payag na nga ako e",
+      "sige na plsss"
+    ],
+    kindNote: "Okay lang naman if ayaw mo, no means no nga sabi mo ♡",
+    softNoLabel: "Next time nalang",
+    softNoReply: "Bawi nalang next time kapag pwede na btw... ♡",
+    yesReply: "Yey! Doomsdate na 'to ha ♡",
+    answerLink: "",
+    answerLabel: "I-send kay Beans ♡",
+    alt: "Avengers: Doomsday poster"
+  },
 
   /* ---------- Small labels ---------- */
   coverButton: "Open sketchbook",
