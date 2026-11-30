@@ -222,6 +222,7 @@
     };
 
     var page = el("section", "page page--drawing page--date");
+    page.dataset.gate = "1";   // she can't flip to the next page until she has answered
     page.setAttribute("aria-label", "An invitation");
     page.appendChild(lineArt("drawing"));
     var inner = el("div", "page__inner");
@@ -282,6 +283,11 @@
     var said = "asking"; // asking | yes | soft
     var ticketsStarted = false;
     var ticketsLoaded = 0;
+
+    function markAnswered() {
+      page.dataset.answered = "1";
+      page.dispatchEvent(new CustomEvent("answered"));   // the book unlocks the Next button
+    }
 
     function say(text) {
       bubble.textContent = text;
@@ -344,6 +350,7 @@
 
     yesBtn.addEventListener("click", function () {
       said = "yes";
+      markAnswered();
       startTickets();
       say(T.yesReply);
       confetti();
@@ -372,6 +379,7 @@
         return;
       }
       said = "soft";
+      markAnswered();
       say(T.softNoReply || T.kindNote);
       finish();
     });
@@ -518,6 +526,19 @@
 
   var total = pages.length - 1; // pages after the cover
 
+  /* A page marked data-gate (the Doomsday question) must be answered before moving on. */
+  function canGoForward() {
+    var p = pages[current];
+    return !(p.dataset.gate === "1" && p.dataset.answered !== "1");
+  }
+  function nudgeGate() {   // a tiny wiggle on the Yes/No buttons when she tries to skip ahead
+    var a = pages[current].querySelector(".date__actions");
+    if (!a) return;
+    a.classList.remove("is-nudge");
+    void a.offsetWidth;
+    a.classList.add("is-nudge");
+  }
+
   function layout() {
     pages.forEach(function (p, i) {
       p.style.zIndex = String(pages.length - i);
@@ -530,16 +551,19 @@
     rosePage.setActive(pages[current] === rosePage.element);
     controls.classList.toggle("is-hidden", current === 0);
     prevBtn.disabled = current <= 0;
-    nextBtn.disabled = current >= pages.length - 1;
+    nextBtn.disabled = current >= pages.length - 1 || !canGoForward();
     pageNum.textContent = current === 0 ? "" : current + " / " + total;
   }
 
   function go(n) {
     n = Math.max(0, Math.min(pages.length - 1, n));
     if (n === current) return;
+    if (n > current && !canGoForward()) { nudgeGate(); return; }
     current = n;
     layout();
   }
+
+  pages.forEach(function (p) { p.addEventListener("answered", layout); });
 
   prevBtn.addEventListener("click", function () { go(current - 1); });
   nextBtn.addEventListener("click", function () { go(current + 1); });

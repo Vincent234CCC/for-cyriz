@@ -88,18 +88,18 @@ window.SKETCHBOOK = {
     src: "doomsday.jpg",
     sticker: "",   // optional ticket sticker beside the poster ("" = none)
     tickets: ["images/doomsday1.png"],
-    question: "doomsdate ano tara?",
+    question: "doomsdate ano tara? hindi kita nakasama sa spider-man brand new day, pero dito kaya?",
     yesLabel: "Yes",
     noLabel: "No",
     noReplies: [
       "ay bakit no",
-      "payag kana payag na nga ako e",
+      "payag kana payag na nga ako e HAHAHHAHAHA",
       "sige na plsss"
     ],
     kindNote: "Okay lang naman if ayaw mo, no means no nga sabi mo ♡",
     softNoLabel: "Next time nalang",
     softNoReply: "Bawi nalang next time kapag pwede na btw... ♡",
-    yesReply: "Yey! Doomsdate na 'to ha ♡",
+    yesReply: "Yownn! Doomsdate na 'to ha, btw...",
     answerLink: "",
     answerLabel: "I-send kay Beans ♡",
     alt: "Avengers: Doomsday poster"
