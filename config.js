@@ -97,11 +97,11 @@ window.SKETCHBOOK = {
     yesLabel: "Yes",
     noLabel: "No",
     noReplies: [
-      "ay bakit no :(",
-      "payag kana payag na nga ako e HAHAHHAHAHA",
-      "sige na plsss"
+      "Ay bakit no :(",
+      "Payag kana payag na nga ako e HAHAHHAHAHA",
+      "Sige na plsss"
     ],
-    kindNote: "Okay lang naman if ayaw mo, no means no nga sabi mo",
+    kindNote: "Okay lang naman if hindi pwede, no means no nga sabi mo",
     softNoLabel: "Next time nalang",
     softNoReply: " Next time nalang kapag pwede na btw...",
     yesReply: "Yownn! Doomsdate na 'to ha, btw...",
