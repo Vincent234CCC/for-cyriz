@@ -93,7 +93,7 @@ window.SKETCHBOOK = {
     src: "doomsday.jpg",
     sticker: "",   // optional ticket sticker beside the poster ("" = none)
     tickets: ["images/doomsday1.png"],
-    question: "Doomsdate ano tara? Hindi kita nakasama sa spider-man brand new day eh, pero dito kaya?",
+    question: "Doomsdate ano tara?",
     yesLabel: "Yes",
     noLabel: "No",
     noReplies: [
