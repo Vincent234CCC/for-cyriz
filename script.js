@@ -491,14 +491,7 @@
     }
 
     var renderer = window.RoseGL && window.RoseGL.create(canvas, { onFail: showDrawing });
-    // WebGL continuously redraws the bouquet. Keep it paused while the page is
-    // turning: animating a live canvas inside the 3D page transform can make
-    // the paper appear to jitter, especially on mobile GPUs.
-    var active = false;
-    page.addEventListener("transitionend", function (event) {
-      if (event.target !== page || event.propertyName !== "transform") return;
-      if (renderer && active && !canvas.hidden) renderer.start();
-    });
+    // Keep WebGL paused off-page; start it as soon as the rose page is selected.
     if (renderer) {
       canvas.addEventListener("webglcontextlost", function () {
         renderer.stop();
@@ -515,15 +508,19 @@
     page.appendChild(inner);
     return {
       element: page,
+      prepare: function () {
+        if (renderer && !canvas.hidden) renderer.prepare();
+      },
       setActive: function (isActive) {
-        active = isActive;
-        // Stop immediately when leaving. On entry, wait for the page flip to
-        // finish before starting the animated WebGL canvas.
         if (!renderer || canvas.hidden) return;
-        if (!isActive) renderer.stop();
+        if (!isActive) {
+          renderer.stop();
+        }
         else {
-          var duration = getComputedStyle(page).transitionDuration.split(",")[0].trim();
-          if (parseFloat(duration) === 0) renderer.start();
+          // Paint immediately and keep the renderer running during the page
+          // turn so dragging works as soon as the bouquet comes into view.
+          renderer.prime();
+          renderer.start();
         }
       }
     };
@@ -563,6 +560,9 @@
       if ("inert" in p) p.inert = !active;
     });
     rosePage.setActive(pages[current] === rosePage.element);
+    // Start preparing the flower while she is already looking at the final
+    // drawing, so the next page does not have to wait for WebGL to build it.
+    if (current === drawings.length) rosePage.prepare();
     controls.classList.toggle("is-hidden", current === 0);
     prevBtn.disabled = current <= 0;
     nextBtn.disabled = current >= pages.length - 1 || !canGoForward();

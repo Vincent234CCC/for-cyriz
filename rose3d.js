@@ -97,7 +97,9 @@
           r += open * 0.06 * uu * uu * ve * ve + open * 0.045 * Math.pow(ve, 4) * Math.cos(uu * Math.PI * 1.6);
           var y = baseY + H * ve * (1 - 0.18 * open * ve) - 0.06 * open * Math.pow(ve, 3);
           return [r * Math.cos(th), y, r * Math.sin(th)];
-        }, 16, 11, function (u, v) {
+        // A dense fan of petals still reads smoothly at this resolution, with
+        // less geometry to generate, upload, and shade on mobile devices.
+        }, 14, 9, function (u, v) {
           var uu = Math.abs(u * 2 - 1);
           var ao = (0.86 + 0.14 * Math.pow(t, 0.6)) * (0.78 + 0.22 * smooth(0, 0.55, v));
           var edge = Math.pow(v, 2) * 0.6 + uu * uu * 0.25;
@@ -284,7 +286,7 @@
   /* ---------- public: RoseGL.create(canvas, {onFail, onTouch}) ---------- */
   function create(canvas, opts) {
     opts = opts || {};
-    var gl = null, failed = false, running = false, raf = 0;
+    var gl = null, failed = false, running = false, preparing = false, raf = 0;
     var U = {}, count = 0, indexType = 0;
     var ry = 0.7, rx = 0.42, vel = 0, dragging = false, lastX = 0, lastY = 0, lastMove = 0, lastT = 0;
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -297,6 +299,7 @@
     }
 
     function init() {
+      if (gl) return true;
       try {
         gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true }) ||
              canvas.getContext("experimental-webgl");
@@ -395,6 +398,22 @@
     });
 
     return {
+      prime: function () {
+        if (failed) return;
+        if (!gl && !init()) return;
+        try { draw(); }
+        catch (err) { fail(err); }
+      },
+      prepare: function () {
+        if (failed || gl || preparing) return;
+        preparing = true;
+        var warm = function () { preparing = false; if (!failed && !gl) init(); };
+        // Build the bouquet while she is reading the last drawing, so opening
+        // the rose page can render immediately. Fall back for browsers without
+        // requestIdleCallback.
+        if (window.requestIdleCallback) window.requestIdleCallback(warm, { timeout: 900 });
+        else window.setTimeout(warm, 150);
+      },
       start: function () {
         if (failed || running) return;
         if (!gl && !init()) return;
