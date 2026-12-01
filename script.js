@@ -491,6 +491,14 @@
     }
 
     var renderer = window.RoseGL && window.RoseGL.create(canvas, { onFail: showDrawing });
+    // WebGL continuously redraws the bouquet. Keep it paused while the page is
+    // turning: animating a live canvas inside the 3D page transform can make
+    // the paper appear to jitter, especially on mobile GPUs.
+    var active = false;
+    page.addEventListener("transitionend", function (event) {
+      if (event.target !== page || event.propertyName !== "transform") return;
+      if (renderer && active && !canvas.hidden) renderer.start();
+    });
     if (renderer) {
       canvas.addEventListener("webglcontextlost", function () {
         renderer.stop();
@@ -507,10 +515,16 @@
     page.appendChild(inner);
     return {
       element: page,
-      setActive: function (active) {
+      setActive: function (isActive) {
+        active = isActive;
+        // Stop immediately when leaving. On entry, wait for the page flip to
+        // finish before starting the animated WebGL canvas.
         if (!renderer || canvas.hidden) return;
-        if (active) renderer.start();
-        else renderer.stop();
+        if (!isActive) renderer.stop();
+        else {
+          var duration = getComputedStyle(page).transitionDuration.split(",")[0].trim();
+          if (parseFloat(duration) === 0) renderer.start();
+        }
       }
     };
   }

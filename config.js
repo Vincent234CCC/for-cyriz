@@ -67,13 +67,13 @@ window.SKETCHBOOK = {
     },
     {
       src: "drawings/drawing 5.jpg",
-      caption: "Did it in a rush, sinaglit ko lang magdrawing habang nagawa ng research sorry na agad HAHAHAHHAHA.",
+      caption: "Did it in a rush, sinaglit ko lang mag-drawing habang nagawa ng research sorry na agad HAHAHAHHAHA.",
       alt: "Did it in a rush, sinaglit ko lang magdrawing habang nagawa ng research sorry na agadHAHAHAHHAHA. This is the last one so far but I hope to add more .",
       sticker: "cyriz-yellow-top"
     },
     {
       src: "drawings/drawing 6.jpg",
-      caption: "so far ito yung mga nagawa ko for you and I hope to add more soon.",
+      caption: "So far ito yung mga nagawa ko for you and I hope to add more soon.",
       alt: "Pencil drawing of her"
     }
   ],
@@ -93,7 +93,7 @@ window.SKETCHBOOK = {
     src: "doomsday.jpg",
     sticker: "",   // optional ticket sticker beside the poster ("" = none)
     tickets: ["images/doomsday1.png"],
-    question: "doomsdate ano tara? hindi kita nakasama sa spider-man brand new day eh, pero dito kaya?",
+    question: "Doomsdate ano tara? Hindi kita nakasama sa spider-man brand new day eh, pero dito kaya?",
     yesLabel: "Yes",
     noLabel: "No",
     noReplies: [
@@ -113,7 +113,7 @@ window.SKETCHBOOK = {
   /* ---------- White rose page (after the drawings) ----------
      note: the line shown under the rose.  "" = no note.            */
   rose: {
-    note: "here's a white  rose  for you, sorry ito lang kinaya ng budget ko e HASHAHAHA"
+    note: "Here's a bouquet of white roses for you, sorry ito lang kinaya ng budget ko e HASHAHAHA"
   },
 
   /* ---------- Small labels ---------- */
