@@ -113,7 +113,7 @@ window.SKETCHBOOK = {
   /* ---------- White rose page (after the drawings) ----------
      note: the line shown under the rose.  "" = no note.            */
   rose: {
-    note: "Here's a bouquet of white roses for you, sorry ito lang kinaya ng budget ko e HASHAHAHA"
+    note: "Here's a bouquet of white roses for you, ito lang kinaya ng budget ko e HASHAHAHA"
   },
 
   /* ---------- Small labels ---------- */

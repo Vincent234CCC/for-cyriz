@@ -18,6 +18,10 @@
   --turn: 800ms;
 }
 
+@media (max-width: 600px) {
+  :root { --turn: 1100ms; }
+}
+
 * { box-sizing: border-box; }
 
 html, body {
