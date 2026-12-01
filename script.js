@@ -427,6 +427,9 @@
     var art = el("article", "letter");
     art.hidden = true;
     art.tabIndex = -1;
+    ["copy", "cut"].forEach(function (type) {
+      art.addEventListener(type, function (event) { event.preventDefault(); });
+    });
 
     var parts = [];
     parts.push(el("p", "letter__greeting", fill(letter.greeting)));
