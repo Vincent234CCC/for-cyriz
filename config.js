@@ -49,7 +49,7 @@ window.SKETCHBOOK = {
     },
     {
       src: "drawings/drawing 2.jpg",
-      caption: "One of my favorite drawings of you, I like how it turned out such a baddie.",
+      caption: "One of my favorites, I like how it turned out such a baddie.",
       alt: "Pencil drawing of her",
       sticker: "cyriz-7-selfie"
     },
@@ -67,7 +67,7 @@ window.SKETCHBOOK = {
     },
     {
       src: "drawings/drawing 5.jpg",
-      caption: "Did it in a rush, sinaglit ko lang mag-drawing habang nagawa ng research sorry na agad HAHAHAHHAHA.",
+      caption: "Did it in a rush, sinaglit ko lang habang nagawa ng research sorry na agad HAHAHAHHAHA.",
       alt: "Did it in a rush, sinaglit ko lang magdrawing habang nagawa ng research sorry na agadHAHAHAHHAHA. This is the last one so far but I hope to add more .",
       sticker: "cyriz-yellow-top"
     },
